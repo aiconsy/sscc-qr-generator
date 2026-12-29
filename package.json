@@ -1,0 +1,9 @@
+{
+  "name": "sscc-qr-generator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static offline-capable SSCC QR label generator",
+  "scripts": {
+    "test": "node --test"
+  }
+}
