@@ -1,7 +1,9 @@
 # SSCC QR Code Generator
 **Built with: deepseek-v4.1-flash via Hermes Agent on September 14, 2026**
 
-A high-performance web application for generating QR code stickers from SSCC (Serial Shipping Container Code) numbers. Designed for warehouse environments with 1000+ daily operations across 20+ users.
+A static, offline-capable progressive web app (PWA) for generating and printing QR code stickers from SSCC-like values. It is intended for warehouse use with handheld scanners and supports English/German. Validation deliberately accepts any non-empty value up to the QR length limit; it does not enforce SSCC format or check digits.
+
+**Status:** Maintained static application; printing and scanner behavior still need validation against the target handheld scanners and Zebra printer before operational rollout. Serve over HTTPS (or localhost) for PWA service-worker support. The app works offline after the application shell has been cached by a successful visit.
 
 ## 🎯 Features
 
