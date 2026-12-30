@@ -26,7 +26,8 @@ self.addEventListener('activate', (event) => {
     const cacheNames = await caches.keys();
     await Promise.all(
       cacheNames
-        .filter((name) => name !== CACHE_NAME)
+        // Do not remove caches owned by other apps on the same origin.
+        .filter((name) => name.startsWith('qr-generator-') && name !== CACHE_NAME)
         .map((name) => caches.delete(name))
     );
     await self.clients.claim();
