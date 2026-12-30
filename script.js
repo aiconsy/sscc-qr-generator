@@ -9,7 +9,6 @@ try {
   printedSSCCs = new Set();
 }
 let lastPrintQuantity = 1;
-let accumulatedCopies = 0;
 let isGeneratingPreview = false; // Flag to prevent multiple simultaneous generations
 let isPrinting = false; // Flag to prevent concurrent print submissions
 let previewDebounceTimer = null; // Timer for debouncing preview generation
@@ -44,42 +43,29 @@ const translations = {
     'long-sscc-warning': 'Warning: Very long codes may not scan reliably. Consider using a shorter SSCC if possible.',
     'qr-generation-error': 'QR generation error - please try again later',
     'popup-blocked-error': 'Pop-up blocked. Please allow pop-ups for printing.',
-    'total-label': 'Total: ',
-    'add-1': '+1',
-    'add-5': '+5',
-    'add-10': '+10',
-    'add-20': '+20',
     'printer-settings': 'Advanced Settings',
-    'silent-print-error': 'Silent printing failed. Falling back to regular print.',
-    'copies-added': 'Added {count} copies',
-    'max-copies-error': 'Maximum 100 copies allowed. Current total: {current}',
-    'select-copies-error': 'Please select number of copies first',
     'thermal-printer-optimized': 'Optimized for Zebra thermal printer',
-    'clear': 'Clear',
     'settings': 'Settings',
     'advanced-printer-settings': 'Advanced Printer Settings',
     'toggle-language': 'Toggle language',
     'sscc-input-field': 'SSCC input field',
     'clear-input': 'Clear input',
-    'add-1-copy': 'Add 1 copy',
-    'add-5-copies': 'Add 5 copies',
-    'add-10-copies': 'Add 10 copies',
-    'add-20-copies': 'Add 20 copies',
-    'print-all-copies': 'Print all copies',
+    'print-1-copy': 'Print 1 copy',
+    'print-5-copies': 'Print 5 copies',
+    'print-10-copies': 'Print 10 copies',
+    'print-20-copies': 'Print 20 copies',
     'qr-code-preview-area': 'QR code preview area',
     'hotkeys-title': 'Keyboard Shortcuts:',
     'hotkey-esc': 'ESC - Clear all fields',
-    'hotkey-enter': 'Enter - Add 1 copy & print if ready',
-    'hotkey-space': 'Space - Add last print quantity',
-    'hotkey-f1': 'F1 - Add 1 copy',
-    'hotkey-f2': 'F2 - Add 5 copies',
-    'hotkey-f3': 'F3 - Add 10 copies',
-    'hotkey-f4': 'F4 - Add 20 copies',
-    'hotkey-f5': 'F5 - Print accumulated copies',
+    'hotkey-space': 'Space - Repeat last print quantity',
+    'hotkey-f1': 'F1 - Print 1 copy',
+    'hotkey-f2': 'F2 - Print 5 copies',
+    'hotkey-f3': 'F3 - Print 10 copies',
+    'hotkey-f4': 'F4 - Print 20 copies',
     'instructions-title': 'Instructions:',
     'instructions-step1': '1. Scan or type SSCC number',
-    'instructions-step2': '2. Click numbers to add copies',
-    'instructions-step3': '3. Press print when ready',
+    'instructions-step2': '2. Check the preview',
+    'instructions-step3': '3. Click 1, 5, 10 or 20 to print right away',
     'instructions-printer': 'Optimized for Zebra ZD411 thermal printer'
   },
   de: {
@@ -110,48 +96,36 @@ const translations = {
     'long-sscc-warning': 'Warnung: Sehr lange Codes können nicht zuverlässig gescannt werden. Verwenden Sie nach Möglichkeit einen kürzeren SSCC.',
     'qr-generation-error': 'QR-Generierungsfehler - bitte später erneut versuchen',
     'popup-blocked-error': 'Pop-up blockiert. Bitte erlauben Sie Pop-ups für Drucken.',
-    'total-label': 'Gesamt: ',
-    'add-1': '+1',
-    'add-5': '+5',
-    'add-10': '+10',
-    'add-20': '+20',
     'printer-settings': 'Erweiterte Einstellungen',
-    'silent-print-error': 'Stilles Drucken fehlgeschlagen. Wechsel zu normalem Druck.',
-    'copies-added': '{count} Kopien hinzugefügt',
-    'max-copies-error': 'Maximum 100 Kopien erlaubt. Aktuell: {current}',
-    'select-copies-error': 'Bitte wählen Sie zuerst die Anzahl der Kopien',
     'thermal-printer-optimized': 'Optimiert für Zebra Thermodrucker',
-    'clear': 'Löschen',
     'settings': 'Einstellungen',
     'advanced-printer-settings': 'Erweiterte Druckereinstellungen',
     'toggle-language': 'Sprache wechseln',
     'sscc-input-field': 'SSCC Eingabefeld',
     'clear-input': 'Eingabe löschen',
-    'add-1-copy': '1 Kopie hinzufügen',
-    'add-5-copies': '5 Kopien hinzufügen',
-    'add-10-copies': '10 Kopien hinzufügen',
-    'add-20-copies': '20 Kopien hinzufügen',
-    'print-all-copies': 'Alle Kopien drucken',
+    'print-1-copy': '1 Kopie drucken',
+    'print-5-copies': '5 Kopien drucken',
+    'print-10-copies': '10 Kopien drucken',
+    'print-20-copies': '20 Kopien drucken',
     'qr-code-preview-area': 'QR-Code Vorschaubereich',
     'hotkeys-title': 'Tastaturkürzel:',
     'hotkey-esc': 'ESC - Alle Felder löschen',
-    'hotkey-enter': 'EINGABE - 1 Kopie hinzufügen & drucken, wenn bereit',
-    'hotkey-space': 'LEERTASTE - Letzte Druckmenge hinzufügen',
-    'hotkey-f1': 'F1 - 1 Kopie hinzufügen',
-    'hotkey-f2': 'F2 - 5 Kopien hinzufügen',
-    'hotkey-f3': 'F3 - 10 Kopien hinzufügen',
-    'hotkey-f4': 'F4 - 20 Kopien hinzufügen',
-    'hotkey-f5': 'F5 - Akkumulierte Kopien drucken',
+    'hotkey-space': 'LEERTASTE - Letzte Druckmenge wiederholen',
+    'hotkey-f1': 'F1 - 1 Kopie drucken',
+    'hotkey-f2': 'F2 - 5 Kopien drucken',
+    'hotkey-f3': 'F3 - 10 Kopien drucken',
+    'hotkey-f4': 'F4 - 20 Kopien drucken',
     'instructions-title': 'Anweisungen:',
     'instructions-step1': '1. SSCC-Nummer scannen oder eingeben',
-    'instructions-step2': '2. Zahlen anklicken, um Kopien hinzuzufügen',
-    'instructions-step3': '3. Drucken, wenn bereit',
+    'instructions-step2': '2. Vorschau prüfen',
+    'instructions-step3': '3. 1, 5, 10 oder 20 anklicken, um sofort zu drucken',
     'instructions-printer': 'Optimiert für Zebra ZD411 Thermodrucker'
   }
 };
 
-// Remove duplicate symbols
-const uniqueSymbols = ['🔹', '🔸', '🔺', '🔻', '⭐', '🌟', '💎', '🔮', '🎯', '🎪', '🎨', '🎭', '🔥', '⚡', '🌈', '🎃', '🎄', '🎁'];
+// Keep this list and its order: a label's symbol is picked by position, so any
+// change here gives reprints a different symbol than labels already in use.
+const uniqueSymbols = ['🔹', '🔸', '🔺', '🔻', '⭐', '🌟', '💎', '🔮', '🎯', '🎪', '🎨', '🎭', '🎪', '🎯', '🔥', '⚡', '🌈', '🎃', '🎄', '🎁'];
 
 function initializeApp() {
   try {
@@ -185,9 +159,6 @@ function initializeApp() {
       // Initialize aria-labels even if language hasn't changed
       updateAriaLabels();
     }
-    
-    // Initialize copy display
-    updateCopyDisplay();
     
     // Initialization complete
   } catch (error) {
@@ -231,34 +202,22 @@ function setupEventListeners() {
       focusInput();
     }
     
-    // Enter to add 1 copy and print if copies accumulated
-    if (e.key === 'Enter' && ssccInput.value.trim()) {
+    // Many scanners send Enter after the code. It must not print by itself.
+    if (e.key === 'Enter' && document.activeElement === ssccInput) {
       e.preventDefault();
-      if (accumulatedCopies === 0) {
-        addToCopies(1);
-      }
-      if (accumulatedCopies > 0) {
-        printAccumulatedCopies();
-      }
     }
     
-    // Spacebar to add last print quantity
+    // Spacebar repeats the last quantity
     if (e.key === ' ' && document.activeElement !== ssccInput && ssccInput.value.trim()) {
       e.preventDefault();
-      addToCopies(lastPrintQuantity || 1);
+      printCopies(lastPrintQuantity);
     }
     
-    // Function keys for quick copy addition
-    if (e.key === 'F1') { e.preventDefault(); addToCopies(1); }
-    if (e.key === 'F2') { e.preventDefault(); addToCopies(5); }
-    if (e.key === 'F3') { e.preventDefault(); addToCopies(10); }
-    if (e.key === 'F4') { e.preventDefault(); addToCopies(20); }
-    
-    // F5 to print accumulated copies
-    if (e.key === 'F5' && accumulatedCopies > 0) { 
-      e.preventDefault(); 
-      printAccumulatedCopies(); 
-    }
+    // Function keys print right away
+    if (e.key === 'F1') { e.preventDefault(); printCopies(1); }
+    if (e.key === 'F2') { e.preventDefault(); printCopies(5); }
+    if (e.key === 'F3') { e.preventDefault(); printCopies(10); }
+    if (e.key === 'F4') { e.preventDefault(); printCopies(20); }
   });
   
   // Auto-focus on input when clicking anywhere
@@ -359,44 +318,22 @@ function generateUniqueSymbol(sscc) {
 
 // Generate Print Content
 async function generatePrintContent(sscc, quantity) {
-  let stickersHTML = '';
+  // One QR image is enough for all copies. If it cannot be made, fail the job
+  // instead of printing labels without a readable code.
+  const qrCanvas = await generateQRCode(sscc, 240);
+  const qrDataURL = qrCanvas.toDataURL('image/png');
 
-  for (let i = 0; i < quantity; i++) {
-    // Generate QR code with better error handling and Zebra printer optimization
-    let qrDataURL = '';
-    
-    try {
-      const qrCanvas = await generateQRCode(sscc, 200); // Reduced size for thermal printer
-      if (qrCanvas && qrCanvas.toDataURL) {
-        qrDataURL = qrCanvas.toDataURL('image/png', 1.0); // High quality, no compression
-      } else {
-        throw new Error('Invalid QR canvas generated');
-      }
-    } catch (error) {
-      // Fallback: create a simple text-based QR representation
-      qrDataURL = `data:image/svg+xml;base64,${btoa(`
-        <svg width="200" height="200" xmlns="http://www.w3.org/2000/svg">
-          <rect width="200" height="200" fill="white"/>
-          <text x="100" y="100" text-anchor="middle" font-family="monospace" font-size="12">QR ERROR</text>
-        </svg>
-      `)}`;
-    }
-    
-    const lastFive = sscc.slice(-5);
-    const uniqueSymbol = generateUniqueSymbol(sscc);
-
-    stickersHTML += `
+  const stickersHTML = `
       <div class="sticker">
         <div class="qr-code-container">
-          <img src="${qrDataURL}" alt="QR Code for ${escapeHtml(sscc)}" style="image-rendering: pixelated; image-rendering: -moz-crisp-edges; image-rendering: crisp-edges;" />
+          <img src="${qrDataURL}" alt="QR Code for ${escapeHtml(sscc)}" />
         </div>
         <div class="sticker-info">
-          <div class="last-five">${escapeHtml(lastFive)}</div>
-          <div class="unique-symbol">${escapeHtml(uniqueSymbol)}</div>
+          <div class="last-five">${escapeHtml(sscc.slice(-5))}</div>
+          <div class="unique-symbol">${escapeHtml(generateUniqueSymbol(sscc))}</div>
         </div>
       </div>
-    `;
-  }
+    `.repeat(quantity);
 
   return `
     <!DOCTYPE html>
@@ -420,12 +357,12 @@ async function generatePrintContent(sscc, quantity) {
             height: 30mm;
             box-sizing: border-box;
             margin: 0;
-            padding: 2mm;
+            padding: 3mm;
             display: flex;
             flex-direction: row;
             align-items: center;
             justify-content: center;
-            gap: 2mm;
+            gap: 3mm;
             page-break-after: always;
             overflow: hidden;
             background: white;
@@ -435,8 +372,8 @@ async function generatePrintContent(sscc, quantity) {
             page-break-after: avoid;
           }
           .qr-code-container {
-            width: 22mm;
-            height: 22mm;
+            width: 24mm;
+            height: 24mm;
             flex-shrink: 0;
             display: flex;
             align-items: center;
@@ -463,15 +400,15 @@ async function generatePrintContent(sscc, quantity) {
             background: white;
           }
           .last-five {
-            font-size: 14px;
+            font-size: 16pt;
             font-weight: bold;
             color: black;
-            margin-bottom: 1mm;
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
           }
           .unique-symbol {
-            font-size: 18px;
+            font-size: 18pt;
+            margin-top: 2mm;
             color: black;
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
@@ -678,26 +615,11 @@ function updateAriaLabels() {
   const copyButtons = document.querySelectorAll('.copy-btn');
   copyButtons.forEach((btn, index) => {
     const amounts = [1, 5, 10, 20];
-    const ariaKeys = ['add-1-copy', 'add-5-copies', 'add-10-copies', 'add-20-copies'];
+    const ariaKeys = ['print-1-copy', 'print-5-copies', 'print-10-copies', 'print-20-copies'];
     if (ariaKeys[index]) {
       btn.setAttribute('aria-label', translations[currentLanguage][ariaKeys[index]]);
     }
   });
-  
-  // Update print button
-  const printBtn = document.getElementById('printBtn');
-  if (printBtn) {
-    printBtn.setAttribute('aria-label', translations[currentLanguage]['print-all-copies']);
-    // Update print button text elements
-    const printText = printBtn.querySelector('[data-lang="print-all-copies"]');
-    const copiesText = printBtn.querySelector('[data-lang="copies-label"]');
-    if (printText) {
-      printText.textContent = translations[currentLanguage]['print-all-copies'];
-    }
-    if (copiesText) {
-      copiesText.textContent = translations[currentLanguage]['copies-label'];
-    }
-  }
   
   // Update QR preview area
   const stickerPreview = document.getElementById('stickerPreview');
@@ -817,11 +739,6 @@ function generateQRCode(text, size = 120) {
                         // Draw the QR code
                         ctx.drawImage(canvas, 0, 0);
                         
-                        // Add border for better thermal printer recognition
-                        ctx.strokeStyle = '#000000';
-                        ctx.lineWidth = 1;
-                        ctx.strokeRect(0, 0, size, size);
-                        
                         // Clean up
                         document.body.removeChild(tempDiv);
                         resolve(newCanvas);
@@ -852,133 +769,49 @@ function clearInput() {
     }
 }
 
-// --- Copy Accumulation Functions ---
-function addToCopies(amount) {
-    // Check maximum limit
-    if (accumulatedCopies + amount > 100) {
-        showError(translations[currentLanguage]['max-copies-error'].replace('{current}', accumulatedCopies));
-        return;
-    }
-
-    accumulatedCopies += amount;
-    lastPrintQuantity = amount; // Track last quantity for spacebar shortcut
-    updateCopyDisplay();
-    
-    // Show brief feedback
-    const notification = document.createElement('div');
-    notification.textContent = translations[currentLanguage]['copies-added'].replace('{count}', amount);
-    notification.style.cssText = `
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        background: #27ae60;
-        color: white;
-        padding: 10px 20px;
-        border-radius: 5px;
-        z-index: 1000;
-        opacity: 0;
-        transition: opacity 0.3s ease;
-    `;
-    document.body.appendChild(notification);
-    
-    setTimeout(() => notification.style.opacity = '1', 10);
-    setTimeout(() => {
-        notification.style.opacity = '0';
-        setTimeout(() => {
-            if (document.body.contains(notification)) {
-                document.body.removeChild(notification);
-            }
-        }, 300);
-    }, 2000);
-}
-
-function clearCopyTotal() {
-    accumulatedCopies = 0;
-    updateCopyDisplay();
-}
-
-function updateCopyDisplay() {
-    const totalElement = document.getElementById('copyTotal');
-    const printBtn = document.getElementById('printBtn');
-    const printBtnCount = document.getElementById('printBtnCount');
-    
-    if (totalElement) totalElement.textContent = accumulatedCopies;
-    if (printBtnCount) printBtnCount.textContent = accumulatedCopies;
-    
-    if (printBtn) {
-        printBtn.disabled = accumulatedCopies === 0;
-        // Update the print button text with proper translations
-        const printText = printBtn.querySelector('[data-lang="print-all-copies"]');
-        const copiesText = printBtn.querySelector('[data-lang="copies-label"]');
-        if (printText && copiesText) {
-            printText.textContent = translations[currentLanguage]['print-all-copies'];
-            copiesText.textContent = translations[currentLanguage]['copies-label'];
-        }
-    }
-}
-
-// --- Silent Printing Functions ---
-async function printAccumulatedCopies() {
-    // In-flight guard: a second click (or the keyboard shortcut) while the first
-    // print is still pending opened a second print window and submitted the same
-    // batch again, producing duplicate labels.
+// --- Printing ---
+async function printCopies(quantity) {
+    // Ignore a second click or key press until the current job is finished,
+    // otherwise the same labels would print twice.
     if (isPrinting) {
         return;
     }
 
+    // Take focus off the button so a scanner's Enter cannot press it again.
+    focusInput();
+
     const sscc = document.getElementById('ssccInput').value.trim();
-    
     if (!isValidSSCC(sscc)) {
         return;
     }
-    
-    if (accumulatedCopies === 0) {
-        showError(translations[currentLanguage]['select-copies-error']);
-        return;
-    }
-    
+
     isPrinting = true;
+    lastPrintQuantity = quantity;
     showLoading();
     updatePrintStatus('printing');
-    
+
     try {
-        const success = await attemptSilentPrint(sscc, accumulatedCopies);
-        
-                 if (success) {
-             // Add to printed list
-             printedSSCCs.add(sscc);
-             savePrintedSSCCs();
-             
-             // Show success and reset after confirmation
-             updatePrintStatus('ready');
-             showSuccessMessage();
-             
-             // Clear input and reset copies after brief delay for user to see success
-             setTimeout(() => {
-                 clearInput();
-                 clearCopyTotal();
-                 focusInput();
-             }, 1500);
-         } else {
-             // Fallback to regular print
-             const printSuccess = await regularPrint(sscc, accumulatedCopies);
-             if (printSuccess) {
-                 printedSSCCs.add(sscc);
-                 savePrintedSSCCs();
-                 showSuccessMessage();
-                 
-                 setTimeout(() => {
-                     clearInput();
-                     clearCopyTotal();
-                     focusInput();
-                 }, 1500);
-             }
-         }
+        if (!(await attemptSilentPrint(sscc, quantity))) {
+            await regularPrint(sscc, quantity);
+        }
+
+        printedSSCCs.add(sscc);
+        savePrintedSSCCs();
+        updatePrintStatus('ready');
+        showSuccessMessage();
+
+        // Clear for the next label, unless a new code was scanned meanwhile.
+        setTimeout(() => {
+            if (document.getElementById('ssccInput').value.trim() === sscc) {
+                clearInput();
+            }
+            isPrinting = false;
+        }, 1500);
     } catch (error) {
         showError(translations[currentLanguage]['print-error']);
         updatePrintStatus('error');
-    } finally {
         isPrinting = false;
+    } finally {
         hideLoading();
     }
 }

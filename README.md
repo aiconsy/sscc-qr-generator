@@ -10,12 +10,12 @@ A static, offline-capable progressive web app (PWA) for generating and printing 
 ### Core Functionality
 - **SSCC Input**: Auto-focused input field optimized for handheld scanners
 - **QR Code Generation**: Instant QR code creation with real-time preview
-- **One-Click Printing**: 1, 5, 10, or 20 copies with automatic print jobs
-- **Sticker Design**: 5.5cm x 3.1cm landscape format with QR code, last 5 digits, and unique symbol
+- **One-Click Printing**: 1, 5, 10 or 20 copies, printed as soon as the button is clicked
+- **Sticker Design**: 50 mm x 30 mm landscape format with QR code, last 5 digits, and unique symbol
 
 ### Smart Features
 - **Duplicate Detection**: Warns when SSCC was already printed today
-- **Auto-Clear**: 5-second delay after printing for next job
+- **Auto-Clear**: the field clears 1.5 seconds after a job is sent
 - **Printer Memory**: Remembers selected printer per device
 - **Language Toggle**: Instant EN/DE switching
 - **Unique Symbols**: Visual identification symbols generated per SSCC
@@ -23,7 +23,7 @@ A static, offline-capable progressive web app (PWA) for generating and printing 
 ### Power User Features
 - **Keyboard Shortcuts**:
   - `ESC` - Clear all fields
-  - `Enter` - Print 1 copy
+  - `Enter` - Does nothing on purpose, because many scanners send it after the code
   - `Spacebar` - Repeat last print quantity
   - `F1-F4` - Quick print (1, 5, 10, 20 copies)
 - **Status Indicators**: Print status and connection monitoring
@@ -51,7 +51,7 @@ A static, offline-capable progressive web app (PWA) for generating and printing 
 2. **Preview**: QR code appears instantly with last 5 digits and unique symbol
 3. **Select Copies**: Click 1, 5, 10, or 20 button
 4. **Auto Print**: Stickers print automatically to selected printer
-5. **Next Job**: Input clears after 5 seconds for next SSCC
+5. **Next Job**: The field clears by itself for the next SSCC
 
 ### First-Time Setup
 1. **Language**: Click 🌍 button to switch between EN/DE
@@ -62,7 +62,7 @@ A static, offline-capable progressive web app (PWA) for generating and printing 
 - **Multiple Users**: Each device remembers its own printer preference
 - **Daily Reset**: Duplicate tracking resets daily automatically
 - **Error Recovery**: Clear error messages with ESC key
-- **Batch Operations**: Print 21 stickers by clicking 1 + 20 buttons
+- **More copies**: Scan the SSCC again and click another button
 
 ## 🛠 Technical Specifications
 
@@ -82,7 +82,7 @@ A static, offline-capable progressive web app (PWA) for generating and printing 
 - Unicode symbols for visual identification
 
 ### Print Specifications
-- **Sticker Size**: 5.5cm x 3.1cm (landscape)
+- **Sticker Size**: 50 mm x 30 mm (landscape)
 - **QR Code**: High-density, optimized for scanning
 - **Text**: Last 5 digits in large, bold font
 - **Symbol**: Unique visual identifier per SSCC
