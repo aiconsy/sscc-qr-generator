@@ -41,6 +41,7 @@ test('page and offline cache use the same file versions', () => {
   const version = worker.match(/const VERSION = '(\d+)'/)[1];
   const files = [...page.matchAll(/(?:href|src)="([\w.-]+\.(?:js|css))(\?[^"]*)?"/g)];
   assert.deepEqual(files.map((m) => m[1]).sort(), ['qrcode.min.js', 'script.js', 'styles.css']);
+  assert.ok(page.includes(`register('./service-worker.js?v=${version}')`), 'worker address');
   for (const [, name, query] of files) {
     assert.equal(query, `?v=${version}`, name);
     assert.ok(worker.includes(`./${name}?v=\${VERSION}`), name);
