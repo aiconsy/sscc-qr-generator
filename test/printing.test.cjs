@@ -39,7 +39,7 @@ test('both languages have the same texts', () => {
 test('page and offline cache use the same file versions', () => {
   const worker = read('service-worker.js');
   const version = worker.match(/const VERSION = '(\d+)'/)[1];
-  const files = [...page.matchAll(/(?:href|src)="([\w.-]+\.(?:js|css))((?:?[^"]*)?)"/g)];
+  const files = [...page.matchAll(/(?:href|src)="([\w.-]+\.(?:js|css))(\?[^"]*)?"/g)];
   assert.deepEqual(files.map((m) => m[1]).sort(), ['qrcode.min.js', 'script.js', 'styles.css']);
   for (const [, name, query] of files) {
     assert.equal(query, `?v=${version}`, name);
