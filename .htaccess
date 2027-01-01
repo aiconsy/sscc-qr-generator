@@ -1,0 +1,6 @@
+# Hostinger: let browsers check for a new app version on every visit.
+<IfModule mod_headers.c>
+  <FilesMatch "^(service-worker\.js|index\.html|manifest\.json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

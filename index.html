@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SSCC QR Code Generator</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=6">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="icon.svg">
     <!-- Use local QR code library -->
-    <script src="qrcode.min.js"></script>
+    <script src="qrcode.min.js?v=6"></script>
     <script>
         window.addEventListener('load', function() {
             // Check if QR code library loaded successfully
@@ -82,21 +82,11 @@
                         ⚙️ <span data-lang="settings">Settings</span>
                     </button>
                 </div>
-                <div class="copy-total">
-                    <span data-lang="total-label">Total: </span>
-                    <span id="copyTotal" class="copy-total-number">0</span>
-                    <button class="clear-total-btn" onclick="clearCopyTotal()" aria-label="Clear total"><span data-lang="clear">Clear</span></button>
-                </div>
                 <div class="copy-buttons">
-                    <button class="copy-btn" onclick="addToCopies(1)" data-lang="add-1" aria-label="Add 1 copy">+1</button>
-                    <button class="copy-btn" onclick="addToCopies(5)" data-lang="add-5" aria-label="Add 5 copies">+5</button>
-                    <button class="copy-btn" onclick="addToCopies(10)" data-lang="add-10" aria-label="Add 10 copies">+10</button>
-                    <button class="copy-btn" onclick="addToCopies(20)" data-lang="add-20" aria-label="Add 20 copies">+20</button>
-                </div>
-                <div class="print-actions">
-                    <button class="print-btn" onclick="printAccumulatedCopies()" disabled id="printBtn" aria-label="Print all copies">
-                        🖨️ <span data-lang="print-all-copies">Print</span> <span id="printBtnCount">0</span> <span data-lang="copies-label">Copies</span>
-                    </button>
+                    <button class="copy-btn" onclick="printCopies(1)" data-lang="copy-1" aria-label="Print 1 copy">1</button>
+                    <button class="copy-btn" onclick="printCopies(5)" data-lang="copy-5" aria-label="Print 5 copies">5</button>
+                    <button class="copy-btn" onclick="printCopies(10)" data-lang="copy-10" aria-label="Print 10 copies">10</button>
+                    <button class="copy-btn" onclick="printCopies(20)" data-lang="copy-20" aria-label="Print 20 copies">20</button>
                 </div>
             </div>
 
@@ -116,8 +106,8 @@
                 <div class="instructions-grid">
                     <div class="instructions-steps">
                         <div class="instructions-step" data-lang="instructions-step1">1. Scan or type SSCC number</div>
-                        <div class="instructions-step" data-lang="instructions-step2">2. Click numbers to add copies</div>
-                        <div class="instructions-step" data-lang="instructions-step3">3. Press print when ready</div>
+                        <div class="instructions-step" data-lang="instructions-step2">2. Check the preview</div>
+                        <div class="instructions-step" data-lang="instructions-step3">3. Click 1, 5, 10 or 20 to print right away</div>
                         <div class="instructions-printer" data-lang="instructions-printer">Optimized for Zebra ZD411 thermal printer</div>
                     </div>
                     <div class="hotkeys-list">
@@ -127,32 +117,24 @@
                             <span class="hotkey-description" data-lang="hotkey-esc">Clear all fields</span>
                         </div>
                         <div class="hotkey-item">
-                            <span class="hotkey-key">ENTER</span>
-                            <span class="hotkey-description" data-lang="hotkey-enter">Add 1 copy & print if ready</span>
-                        </div>
-                        <div class="hotkey-item">
                             <span class="hotkey-key">SPACE</span>
-                            <span class="hotkey-description" data-lang="hotkey-space">Add last print quantity</span>
+                            <span class="hotkey-description" data-lang="hotkey-space">Repeat last print quantity</span>
                         </div>
                         <div class="hotkey-item">
                             <span class="hotkey-key">F1</span>
-                            <span class="hotkey-description" data-lang="hotkey-f1">Add 1 copy</span>
+                            <span class="hotkey-description" data-lang="hotkey-f1">Print 1 copy</span>
                         </div>
                         <div class="hotkey-item">
                             <span class="hotkey-key">F2</span>
-                            <span class="hotkey-description" data-lang="hotkey-f2">Add 5 copies</span>
+                            <span class="hotkey-description" data-lang="hotkey-f2">Print 5 copies</span>
                         </div>
                         <div class="hotkey-item">
                             <span class="hotkey-key">F3</span>
-                            <span class="hotkey-description" data-lang="hotkey-f3">Add 10 copies</span>
+                            <span class="hotkey-description" data-lang="hotkey-f3">Print 10 copies</span>
                         </div>
                         <div class="hotkey-item">
                             <span class="hotkey-key">F4</span>
-                            <span class="hotkey-description" data-lang="hotkey-f4">Add 20 copies</span>
-                        </div>
-                        <div class="hotkey-item">
-                            <span class="hotkey-key">F5</span>
-                            <span class="hotkey-description" data-lang="hotkey-f5">Print accumulated copies</span>
+                            <span class="hotkey-description" data-lang="hotkey-f4">Print 20 copies</span>
                         </div>
                     </div>
                 </div>
@@ -186,6 +168,6 @@
         <div class="loading-text" data-lang="printing">Printing...</div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=6"></script>
 </body>
 </html> 
