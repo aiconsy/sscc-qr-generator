@@ -1,10 +1,14 @@
-const CACHE_NAME = 'qr-generator-v5';
+// Raise this number AND the ?v= numbers in index.html with every release. The web host
+// lets browsers keep .js and .css files for 7 days, so an unchanged address can return
+// an old file next to a new page.
+const VERSION = '6';
+const CACHE_NAME = `qr-generator-v${VERSION}`;
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
-  './script.js',
-  './styles.css',
-  './qrcode.min.js',
+  `./script.js?v=${VERSION}`,
+  `./styles.css?v=${VERSION}`,
+  `./qrcode.min.js?v=${VERSION}`,
   './icon.svg',
   './favicon.svg',
   './manifest.json'
@@ -15,7 +19,7 @@ self.addEventListener('install', (event) => {
   // to close; without it a deployed fix can sit dormant behind an open tab.
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(ASSETS_TO_CACHE);
+    await cache.addAll(ASSETS_TO_CACHE.map((url) => new Request(url, { cache: 'reload' })));
     await self.skipWaiting();
   })());
 });
